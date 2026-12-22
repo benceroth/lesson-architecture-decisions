@@ -24,6 +24,7 @@
 
     <section aria-labelledby="preset-h">
       <h2 id="preset-h">Start from a scenario</h2>
+      <p>Choose a preset and read its result. Then open the assumptions and change learning effort from 1 to 0.5 hours: does the decision change?</p>
       <div class="presets" role="group" aria-labelledby="preset-h">
         <button type="button" data-preset="before">Before (modular monolith)</button>
         <button type="button" data-preset="nineMonths" aria-pressed="true">Nine months later (11 services)</button>
@@ -31,6 +32,7 @@
       </div>
     </section>
 
+    <div id="live" aria-live="polite" aria-atomic="true" class="summary"></div>
     <div class="layout">
       <section aria-labelledby="inputs-h">
         <h2 id="inputs-h">Inputs (monthly unless stated)</h2>
@@ -39,7 +41,6 @@
 
       <section id="results" aria-labelledby="results-h" tabindex="-1">
         <h2 id="results-h">Results</h2>
-        <div id="live" aria-live="polite" aria-atomic="true" class="summary"></div>
         <label for="meter">Complexity budget used</label>
         <meter id="meter" min="0" max="150" low="80" high="100" optimum="40" value="0"></meter>
         <table>

@@ -1,6 +1,6 @@
 # Now break it
 
-Three "trend-driven" ADRs that the linter rejects, and a corrected version of each. Run:
+Compare the incomplete records in `bad/` with the complete records in `fixed/`. The first set omits decision evidence or review conditions; the second supplies them. Run:
 
 ```
 python break-it/run.py

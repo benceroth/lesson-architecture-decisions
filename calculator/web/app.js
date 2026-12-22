@@ -7,6 +7,13 @@
   var meter = document.getElementById("meter");
   var numbers = {};
   var ranges = {};
+  var basic = document.createElement("div");
+  var assumptions = document.createElement("details");
+  var summary = document.createElement("summary");
+  summary.textContent = "Adjust operating, learning and exit assumptions";
+  assumptions.appendChild(summary);
+  form.appendChild(basic);
+  form.appendChild(assumptions);
 
   var usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
   var dec = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
@@ -39,7 +46,8 @@
     help.textContent = f.help;
 
     wrap.appendChild(label); wrap.appendChild(num); wrap.appendChild(range); wrap.appendChild(help);
-    form.appendChild(wrap);
+    var primary = ["engineers", "services", "tools", "infraMonthly"].indexOf(f.id) !== -1;
+    (primary ? basic : assumptions).appendChild(wrap);
     numbers[f.id] = num; ranges[f.id] = range;
 
     num.addEventListener("input", function () { ranges[f.id].value = num.value; update(); });
@@ -70,8 +78,8 @@
     var pct = isFinite(r.budgetUsedPct) ? r.budgetUsedPct : 999;
     meter.value = Math.min(pct, 150);
     meter.textContent = pct + "%";
-    live.textContent = STATUS_TEXT[r.status] + ": " + dec.format(r.totalHours) + " hours a month of upkeep, " +
-      (isFinite(r.budgetUsedPct) ? dec.format(r.budgetUsedPct) + "% of a " + dec.format(r.budgetHours) + "-hour complexity budget." : "no budget set.");
+    live.textContent = STATUS_TEXT[r.status] + " · " + dec.format(r.totalHours) + " h/month · " +
+      (isFinite(r.budgetUsedPct) ? dec.format(r.budgetUsedPct) + "% of budget" : "no budget set");
     live.className = "summary " + r.status;
 
     var data = [

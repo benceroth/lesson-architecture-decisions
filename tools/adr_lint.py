@@ -80,7 +80,7 @@ def lint_text(text: str) -> list[str]:
     status = fields.get("status", "").strip()
     if not status:
         problems.append("missing Status")
-    elif has_placeholder(status) or not status.lower().startswith(VALID_STATUSES):
+    elif has_placeholder(status) or not any(re.fullmatch(re.escape(valid) + r"(?:\s*\([^\n]*\)|\s*[-:—]\s*[^\n]+)?", status.lower()) for valid in VALID_STATUSES):
         problems.append(
             f"invalid Status {status!r} (expected one of: {', '.join(VALID_STATUSES)})"
         )

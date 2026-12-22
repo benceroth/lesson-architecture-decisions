@@ -1,12 +1,33 @@
-# lesson-architecture-decisions
+# Decide whether a technology earns its place
 
-[![ADR lint and tests](../../actions/workflows/adr-lint.yml/badge.svg)](../../actions/workflows/adr-lint.yml)
+Review one platform decision using its constraint, operating cost and exit condition. RelayCart is fictional; the calculator is a thinking aid, not a cost forecast.
 
-**The question this repo answers:** how do you decide whether a technology earns its place, and how do you get out if it does not?
+Companion material for [The Hidden Cost of Trend-Driven Architecture](https://medium.com/@benceroth/the-hidden-cost-of-trend-driven-architecture-78bca3f4c616). Use this decision kit alongside the story, then apply its templates and calculator to a platform choice in your own team.
 
-**After using it you can:** write an ADR with evidence and exit criteria, estimate the whole cost of a technology (not just the bill), run a bounded trial, and review a decision later against measures.
+## Start here: change one assumption
 
-Companion to *The Hidden Cost of Trend-Driven Architecture* ([read the story](https://medium.com/@benceroth/the-hidden-cost-of-trend-driven-architecture-78bca3f4c616)). RelayCart is a **fictional** company; every RelayCart number here comes from the post and is **illustrative**, not client data or a benchmark.
+Open [the calculator](calculator/web/index.html) locally in a browser, or use the [hosted version](https://benceroth.github.io/lesson-architecture-decisions/). No installation or account is required.
+
+1. Choose **Nine months later** and inspect which inputs estimate recurring work rather than use observed data.
+2. Try a plausible low and high estimate for learning hours per engineer/component.
+3. If the budget verdict changes, name the evidence you would gather before acting: upgrade effort, incident work, or time spent learning a component. A default input is not evidence about your team.
+
+For the worked decision, read [the service-mesh ADR](adr/0003-adopt-service-mesh.md). The review trigger fires, the exit has an owner, and the choice can be reopened if needs change.
+
+**Next:** with Python 3.10+, run `python break-it/run.py` from this repository root. It succeeds when the linter rejects the incomplete ADRs in `break-it/bad/` and accepts the complete records in `break-it/fixed/`. The linter checks completeness, not the quality or truth of the decision.
+
+[Read the article](https://medium.com/@benceroth/the-hidden-cost-of-trend-driven-architecture-78bca3f4c616) · [Formulas and assumptions](docs/tco-formula.md)
+
+## See the design
+
+![A platform trial leads to a review of its benefit and recurring work. Evidence supports keeping it, removing it, or extending a bounded trial when a named assumption remains uncertain.](docs/visuals/decision-review.png)
+
+*Tie the next commitment to what the trial established, and give unresolved questions an owner and an end date.*
+
+Editable diagram: [decision review](docs/visuals/decision-review.svg).
+
+<details>
+<summary>Reference, additional experiments and validation</summary>
 
 ## Try it in five minutes
 
@@ -50,7 +71,7 @@ The budget is 10% of 18 engineers x 130 productive hours = 234 hours a month. Fo
 | [`scorecards/`](scorecards/) | [Radar lite](scorecards/technology-radar-lite.md) and [before/after metrics](scorecards/before-after-metrics.csv) |
 | [`questions/`](questions/ten-questions-before-adopting.md) | Ten questions before adopting |
 | [`templates/`](templates/) | Sample ADRs to copy and a [decision exit plan](templates/decision-exit-plan.md) |
-| [`break-it/`](break-it/) | Three trend-driven ADRs the linter rejects, with corrected versions |
+| [`break-it/`](break-it/) | Three incomplete ADRs and their complete counterparts, with expected linter results |
 | [`tools/adr_lint.py`](tools/adr_lint.py) | ADR linter |
 | [`docs/`](docs/) | [How to fill an ADR](docs/how-to-fill-an-adr.md), [reading metrics](docs/reading-metrics.md), [fork as starter](docs/fork-as-starter.md) |
 
@@ -101,3 +122,5 @@ Illustrative metrics (before / nine months later / after 60-day review): deploym
 [MIT](LICENSE). See also [SECURITY.md](SECURITY.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <sub>[Bence Roth](https://broth.hu/)</sub>
+
+</details>

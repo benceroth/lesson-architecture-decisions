@@ -22,7 +22,7 @@
     { id: "upgradeHours", label: "Upgrade and patch hours per component per month", unit: "hours", min: 0, max: 80, step: 0.5, value: 6, help: "Assumption." },
     { id: "serviceHours", label: "Upkeep hours per service per month", unit: "hours", min: 0, max: 40, step: 0.5, value: 4, help: "Pipelines, dependencies, dashboards. Assumption." },
     { id: "pagesPerWeek", label: "On-call pages per week", unit: "pages", min: 0, max: 200, step: 1, value: 12, help: "Assumption." },
-    { id: "hoursPerPage", label: "Hours spent per page", unit: "hours", min: 0, max: 24, step: 0.25, value: 1.5, help: "Assumption." },
+    { id: "hoursPerPage", label: "Triage hours per page (outside incidents)", unit: "hours", min: 0, max: 24, step: 0.25, value: 1.5, help: "Assumption. Excludes incident response counted separately below; never count the same hour twice." },
     { id: "incidentHours", label: "Incident hours per month", unit: "hours", min: 0, max: 500, step: 0.1, value: 7.1, help: "Assumption: 6 incidents a month x 71-minute MTTR from the post." },
     { id: "responders", label: "People involved per incident", unit: "people", min: 1, max: 30, step: 1, value: 3, help: "Assumption." },
     { id: "learningHours", label: "Learning hours per engineer per component per month", unit: "hours", min: 0, max: 20, step: 0.25, value: 1, help: "Cognitive load. Assumption." },
