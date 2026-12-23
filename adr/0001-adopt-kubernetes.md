@@ -40,7 +40,7 @@ Workers scale independently during dispatch peaks without hurting checkout laten
 
 ## Evidence
 
-- The post states Kubernetes stays "because the fulfillment workers need independent scaling and consistent deployment".
+- The story keeps Kubernetes because the fulfillment workers need to scale independently.
 - After the 60-day review RelayCart still supports 35% more traffic than before the changes, with checkout P95 430 ms and 12 deployments a week.
 - Gap (illustrative): no per-component cost split is given in the post. Infrastructure cost fell from $47,000 to $29,000 a month overall, and the $11,000 a month above the original bill is attributed to demonstrated scaling and event-stream needs.
 
