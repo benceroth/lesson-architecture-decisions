@@ -1,6 +1,6 @@
 # Ten questions before adopting a technology
 
-The post lists six questions; these ten extend them into a checklist for a design review. Answer in writing, in the ADR. "We don't know yet" is a valid answer if it becomes a trial measure.
+The story asks three questions before adopting and five before a proposal; these ten turn them into a checklist for a design review. Answer in writing, in the ADR. "We don't know yet" is a valid answer if it becomes a trial measure.
 
 1. **Which constraint does it address?** Name it, with a number if possible. "Companies at scale use it" is not a constraint.
 2. **What measure will show whether it helped?** Pick it and record the baseline now (deployment frequency, MTTR, P95, cost).

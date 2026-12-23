@@ -1,6 +1,6 @@
 # Trial charter template
 
-> **Illustrative template.** Fill one in before any platform trial starts. Defaults come from the post: a 30-day evidence window, two teams, 10% of eligible traffic, and a rollback that must exist before expansion.
+> **Illustrative template.** Fill one in before any platform trial starts. The story asks for one capability, an owner, an end date, a comparison and a tested rollback. The numbers are this kit's starting defaults: a 30-day evidence window, two teams, 10% of eligible traffic, and a rollback that must exist before expansion.
 
 ## 1. Identity
 

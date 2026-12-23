@@ -39,7 +39,7 @@ A consumer can be rebuilt from the log, and audit questions are answered from re
 
 ## Evidence
 
-- The post states Kafka stays "because replayable order events support fulfillment and audit requirements".
+- The story keeps Kafka because replayable order events support fulfillment and audits.
 - Gap (illustrative): the post does not give Kafka's operating hours or pages. Record them in the [before/after metrics](../scorecards/before-after-metrics.csv) when available.
 
 ## Exit criteria

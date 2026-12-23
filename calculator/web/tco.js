@@ -30,7 +30,7 @@
     { id: "amortMonths", label: "Months to spread exit effort over", unit: "months", min: 1, max: 120, step: 1, value: 24, help: "Assumption." },
     { id: "productiveHours", label: "Productive hours per engineer per month", unit: "hours", min: 20, max: 200, step: 5, value: 130, help: "Assumption." },
     { id: "budgetPct", label: "Complexity budget (share of team capacity)", unit: "%", min: 0, max: 100, step: 1, value: 10, help: "How much capacity you accept spending on keeping the platform running. Assumption; tune it to your team." },
-    { id: "hourlyRate", label: "Optional loaded cost per hour (0 = hours only)", unit: "USD/hour", min: 0, max: 500, step: 5, value: 0, help: "The post cautions that converting hours to dollars implies false precision. Leave at 0 to avoid it." }
+    { id: "hourlyRate", label: "Optional loaded cost per hour (0 = hours only)", unit: "USD/hour", min: 0, max: 500, step: 5, value: 0, help: "Converting hours to dollars implies false precision. Leave at 0 to avoid it." }
   ];
 
   var PRESETS = {
